@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+html {
+  background: #0f0b08;
+  scrollbar-color: #5c452b #0f0b08;
+}
+body {
+  @apply bg-midnight font-sans text-[17px] leading-relaxed text-ivory antialiased;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  caret-color: #d3a95f;
+  -webkit-tap-highlight-color: transparent;
+}
+::selection {
+  background: #8f2a20;
+  color: #fff3df;
+}
+:focus-visible {
+  outline: 2px solid #d3a95f;
+  outline-offset: 3px;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+@layer components {
+  /* Dark lacquer, used for panels over the scene. */
+  .panel-surface {
+    @apply rounded border border-gold/25;
+    background: rgb(21 15 11 / 0.93);
+  }
+  /* A typed state document. */
+  .paper {
+    @apply text-ink;
+    background:
+      radial-gradient(120% 90% at 10% 0%, #f2e7cd 0%, transparent 60%),
+      radial-gradient(90% 120% at 100% 100%, #cbb888 0%, transparent 55%), #e6d8b8;
+    box-shadow: 0 18px 50px -18px rgb(0 0 0 / 0.8);
+  }
+  .paper :focus-visible {
+    outline-color: #8f2a20;
+  }
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-sm px-5 py-2 text-[17px] font-semibold leading-tight;
+    transition: background-color 140ms, color 140ms, border-color 140ms, transform 140ms cubic-bezier(0.2, 0.9, 0.3, 1);
+    touch-action: manipulation;
+    user-select: none;
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .btn:disabled {
+    @apply cursor-not-allowed opacity-45;
+  }
+  .btn-gold {
+    @apply bg-gold text-[#1b1107];
+  }
+  .btn-line {
+    @apply border border-ivory/35 bg-midnight/60 text-ivory;
+  }
+  .btn-red {
+    @apply bg-fascist-deep text-[#ffeade];
+  }
+  .btn-ink {
+    @apply bg-ink text-paper;
+  }
+  @media (hover: hover) {
+    .btn-gold:hover:not(:disabled) {
+      background: #e8c27c;
+    }
+    .btn-line:hover:not(:disabled) {
+      @apply border-ivory/75 bg-slatePanel;
+    }
+    .btn-red:hover:not(:disabled) {
+      background: #ab3528;
+    }
+    .btn-ink:hover:not(:disabled) {
+      background: #3e2d1f;
+    }
+  }
+  .field {
+    @apply block min-h-12 w-full rounded-sm border border-ivory/25 bg-midnight/85 px-3.5 py-2 text-[17px] text-ivory;
+  }
+  .field::placeholder {
+    color: #9a8c74;
+  }
+  .field:focus {
+    @apply border-gold outline-none;
+  }
+  .label {
+    @apply mb-1.5 block font-semibold text-ivory;
+  }
+  .link {
+    @apply font-semibold underline decoration-gold decoration-1 underline-offset-4;
+  }
+  .paper .link {
+    text-decoration-color: #8f2a20;
+  }
+  .choice {
+    @apply flex min-h-12 items-center gap-3 rounded-sm border border-ivory/20 bg-midnight/70 px-3 py-1.5 text-left font-semibold;
+    transition: border-color 140ms, background-color 140ms;
+    touch-action: manipulation;
+  }
+  .choice[aria-pressed="true"] {
+    @apply border-gold bg-[#3a2a16];
+  }
+  @media (hover: hover) {
+    .choice:hover:not([aria-pressed="true"]) {
+      @apply border-ivory/55;
+    }
+  }
+}
+
+/* The game table: only panels take the pointer, everything else reaches the scene. */
+.over-stage {
+  pointer-events: none;
+}
+.over-stage .touch {
+  pointer-events: auto;
+}
+
+/* Names above the seats. */
+.stage-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 9rem;
+  padding: 2px 9px 3px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: rgb(15 11 8 / 0.74);
+  color: #efe4cc;
+  font: 600 15px/1.2 var(--font-sans), sans-serif;
+  white-space: nowrap;
+  transition: background-color 140ms, border-color 140ms;
+}
+.stage-label > span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stage-label > em {
+  font-style: normal;
+  font-size: 13px;
+  color: #e8c27c;
+}
+.stage-label > small {
+  font-size: 13px;
+  font-weight: 500;
+  color: #d9c9a8;
+}
+.stage-label[data-office] {
+  border-color: #d3a95f;
+}
+.stage-label[data-away] {
+  opacity: 0.6;
+}
+.stage-label[data-selectable] {
+  border-color: rgb(239 228 204 / 0.55);
+  cursor: pointer;
+}
+.stage-label[data-selected] {
+  border-color: #ee6f58;
+  background: #8f2a20;
+}
+@media (max-width: 700px) {
+  .stage-label {
+    max-width: 5rem;
+    padding: 1px 5px 2px;
+    font-size: 13px;
+  }
+  .stage-label > small {
+    display: none;
+  }
+}
+
+/* The sealed envelope opens onto the role inside. */
+.flip {
+  perspective: 1400px;
+}
+.flip-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 750ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.flip[data-open="true"] .flip-inner {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  backface-visibility: hidden;
+}
+.flip-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+.rise {
+  animation: rise 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes rise {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+/* A rubber stamp coming down. */
+.stamp {
+  animation: stamp 420ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+@keyframes stamp {
+  from {
+    transform: scale(1.7) rotate(-7deg);
+    opacity: 0;
+  }
+}
+
+html[data-calm] *,
+html[data-calm] *::before,
+html[data-calm] *::after {
+  animation-duration: 1ms !important;
+  transition-duration: 1ms !important;
+}

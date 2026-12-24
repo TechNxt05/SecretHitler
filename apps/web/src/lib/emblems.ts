@@ -1,0 +1,7 @@
+/** Party emblems on a 100 × 100 grid, shared by the page and the 3D table. */
+export const DOVE =
+  "M6 47C18 40 29 42 38 49C33 31 37 14 51 5C53 19 59 28 69 32C73 23 82 19 90 24L98 29L90 32C90 49 78 63 60 67L45 91L42 71C27 69 14 61 6 47Z";
+/** Drawn as a thick line. */
+export const SERPENT = "M24 86C52 95 82 84 72 66C62 50 28 58 30 38C32 20 58 16 68 29";
+export const SERPENT_HEAD = "M60 21C70 12 88 18 90 30C91 37 80 40 71 37C64 35 57 28 60 21Z";
+export const SERPENT_TONGUE = "M90 31L99 34M95 32.500L98 28";

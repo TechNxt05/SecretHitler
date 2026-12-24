@@ -1,0 +1,26 @@
+{
+  "name": "@secret-hitler/realtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:deps": "pnpm --filter \"@secret-hitler/realtime^...\" build",
+    "dev": "pnpm run build:deps && wrangler dev",
+    "deploy": "pnpm run build:deps && wrangler deploy",
+    "build": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@secret-hitler/db": "workspace:*",
+    "@secret-hitler/game-engine": "workspace:*",
+    "@secret-hitler/shared-types": "workspace:*",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241230.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8",
+    "wrangler": "^3.100.0"
+  }
+}
