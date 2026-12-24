@@ -13,4 +13,4 @@ tag = "v1"
 new_sqlite_classes = ["GameRoomDO"]
 
 [vars]
-ALLOWED_ORIGIN = "*"
+ALLOWED_ORIGIN = "https://secret-hitler-pink.vercel.app"
